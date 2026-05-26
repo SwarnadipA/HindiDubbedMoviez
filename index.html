@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hindi Dubbed Moviez - Download Latest Movies</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="logo.png">
+    
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script>
+        if (localStorage.getItem('theme') !== 'dark') {
+            document.documentElement.classList.add('light-mode');
+        }
+    </script>
+    <style>
+        :root {
+            --bg-main: #0b0f17; --bg-header: #111622; --bg-nav: #171e2e; --bg-card: #121824;
+            --text-main: #94a3b8; --text-title: #f8fafc; --border-color: rgba(30, 41, 59, 0.7);
+            --glass-bg: rgba(23, 30, 46, 0.85); --glass-border: rgba(255, 255, 255, 0.08); --glass-shadow: rgba(0, 0, 0, 0.5);
+        }
+        .light-mode {
+            --bg-main: #f8fafc; --bg-header: #ffffff; --bg-nav: #f1f5f9; --bg-card: #ffffff;
+            --text-main: #475569; --text-title: #0f172a; --border-color: rgba(226, 232, 240, 0.8);
+            --glass-bg: rgba(255, 255, 255, 0.88); --glass-border: rgba(15, 23, 42, 0.08); --glass-shadow: rgba(15, 23, 42, 0.06);
+        }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg-main); color: var(--text-main); transition: background-color 0.2s, color 0.2s; }
+        h1, h2, h3, .font-heading { font-family: 'Outfit', sans-serif; }
+        header { background-color: var(--bg-header); border-color: var(--border-color); }
+        nav { background-color: var(--bg-nav); border-color: var(--border-color); }
+        .main-panel { background-color: var(--bg-header); border-color: var(--border-color); }
+        .movie-card { background-color: var(--bg-card); border-color: var(--border-color); }
+        .movie-title { color: var(--text-title); }
+        .glass-dropdown { background-color: var(--glass-bg); border: 1px solid var(--glass-border); box-shadow: 0 10px 30px -5px var(--glass-shadow); backdrop-filter: blur(16px); }
+        .movie-grid { display: grid; gap: 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        @media (min-width: 640px) { .movie-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+        @media (min-width: 1024px) { .movie-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+		glass-dropdown { 
+    background-color: var(--glass-bg); 
+    border: 1px solid var(--glass-border); 
+    box-shadow: 0 10px 25px -5px rgba(0,0,0,0.3); 
+    backdrop-filter: blur(12px);
+    padding: 0.5rem 0; 
+    border-radius: 12px;
+    
+    /* Desktop default */
+    min-width: 220px;
+}
+
+@media (max-width: 640px) {
+    .glass-dropdown {
+        /* Fixes the cut-off issue */
+        position: fixed !important; 
+        top: 120px !important; /* Adjust if your header is taller/shorter */
+        left: 10px !important;
+        right: 10px !important;
+        width: auto !important;
+        max-height: 60vh; /* Limits height so it doesn't go off-screen */
+        overflow-y: auto; /* Makes it scrollable if the list is long */
+        z-index: 9999;
+    }
+}
+    </style>
+</head>
+<body class="min-h-screen">
+
+    
+    <header class="border-b transition-colors duration-200">
+        <div class="max-w-6xl mx-auto px-4 py-5 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="text-center sm:text-left cursor-pointer group" onclick="resetToHome()">
+                <h1 class="text-3xl font-black tracking-tight text-orange-500 inline-block drop-shadow-sm group-hover:scale-[1.01] transition-transform duration-200 uppercase">
+                    HINDI DUBBED <span class="text-white bg-orange-600 px-2 py-0.5 rounded ml-1 text-2xl shadow-sm group-hover:bg-orange-500 transition-colors">MOVIEZ</span>
+                </h1>
+                <p class="text-[10px] text-green-500 font-bold tracking-widest uppercase mt-1">⚡ Official Dubbed Hub - Fast Server Downloads ⚡</p>
+            </div>
+            <div class="w-full sm:w-auto flex items-center justify-end gap-3">
+                <input type="text" id="searchBox" oninput="liveSearch()" placeholder="Search movie or genre..." class="w-full sm:w-64 px-4 py-2.5 bg-slate-500/10 border border-slate-500/20 rounded-lg text-sm focus:outline-none focus:border-orange-500 font-medium text-inherit placeholder-slate-400 shadow-inner transition-all duration-200 focus:shadow-md">
+                <button onclick="toggleTheme()" class="p-2.5 bg-slate-500/10 hover:bg-slate-500/20 border border-slate-500/20 hover:border-orange-500 rounded-lg cursor-pointer transition-all duration-200 hover:scale-105 shrink-0">
+                    <svg class="w-5 h-5 text-orange-500" fill="currentColor" viewBox="0 0 20 20"><path d="M10 15a5 5 0 100-10 5 5 0 000 10zm0-13a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm0 13a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM4.22 4.22a1 1 0 011.414 0l.707.707a1 1 0 11-1.414 1.414l-.707-.707a1 1 0 010-1.414zm10.606 10.606a1 1 0 011.414 0l.707.707a1 1 0 11-1.414 1.414l-.707-.707a1 1 0 010-1.414zM3 10a1 1 0 011-1h1a1 1 0 110 2H4a1 1 0 01-1-1zm12 0a1 1 0 011-1h1a1 1 0 110 2h-1a1 1 0 01-1-1zM4.22 15.78a1 1 0 010-1.414l.707-.707a1 1 0 111.414 1.414l-.707.707a1 1 0 01-1.414 0zm10.606-10.606a1 1 0 010-1.414l.707-.707a1 1 0 111.414 1.414l-.707.707a1 1 0 01-1.414 0z"></path></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <nav class="border-b shadow-sm sticky top-0 z-[100] transition-colors duration-200">
+    <div class="max-w-6xl mx-auto px-4 flex items-center gap-1 flex-wrap justify-center sm:justify-start">
+        <a href="#" onclick="resetToHome(); return false;" class="nav-premium-link px-4 py-4 text-xs font-bold uppercase tracking-wider text-orange-500 hover:text-orange-400 flex items-center gap-1.5"><span class="text-sm">🏠</span> Home</a>
+        
+        <div class="relative">
+            <button onclick="toggleDropdown('moviesDropdown', event)" class="nav-premium-link py-4 px-4 text-xs font-bold uppercase tracking-wider text-inherit hover:text-orange-500 cursor-pointer flex items-center gap-1">
+                🎬 Movies <svg class="w-2.5 h-2.5 opacity-60" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M19 9l-7 7-7-7"></path></svg>
+            </button>
+            <div id="moviesDropdown" class="glass-dropdown absolute left-0 top-full hidden w-56 rounded-xl p-1.5 mt-2 z-50"></div>
+        </div>
+
+        <div class="relative">
+            <button onclick="toggleDropdown('genreDropdown', event)" class="nav-premium-link py-4 px-4 text-xs font-bold uppercase tracking-wider text-inherit hover:text-orange-500 cursor-pointer flex items-center gap-1">
+                🎭 Genre <svg class="w-2.5 h-2.5 opacity-60" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M19 9l-7 7-7-7"></path></svg>
+            </button>
+            <div id="genreDropdown" class="glass-dropdown absolute left-0 top-full hidden w-48 rounded-xl p-1.5 mt-2 z-50"></div>
+        </div>
+
+        <div id="webseriesNavWrapper" class="relative">
+            <button onclick="toggleDropdown('webseriesDropdown', event)" class="nav-premium-link py-4 px-4 text-xs font-bold uppercase tracking-wider text-inherit hover:text-orange-500 cursor-pointer flex items-center gap-1">
+                📺 Webseries <svg class="w-2.5 h-2.5 opacity-60" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M19 9l-7 7-7-7"></path></svg>
+            </button>
+            <div id="webseriesDropdown" class="glass-dropdown absolute left-0 top-full hidden w-56 rounded-xl p-1.5 mt-2 z-50"></div>
+        </div>
+
+        <div id="animeNavWrapper" class="relative">
+            <button onclick="toggleDropdown('animeDropdown', event)" class="nav-premium-link py-4 px-4 text-xs font-bold uppercase tracking-wider text-inherit hover:text-orange-500 cursor-pointer flex items-center gap-1">
+                🌸 Anime <svg class="w-2.5 h-2.5 opacity-60" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M19 9l-7 7-7-7"></path></svg>
+            </button>
+            <div id="animeDropdown" class="glass-dropdown absolute left-0 top-full hidden w-52 rounded-xl p-1.5 mt-2 z-50"></div>
+        </div>
+    </div>
+</nav>
+
+   <main class="max-w-6xl mx-auto px-4 py-8">
+        <div class="main-panel border rounded-2xl p-5 mb-6 transition-colors duration-200 shadow-sm">
+            <h2 id="sectionTitle" class="text-sm font-black uppercase text-orange-500 border-b border-slate-500/10 pb-3 flex items-center gap-2 tracking-wider">📂 RECENTLY ADDED HINDI DUBBED MOVIES</h2>
+            <div id="movieContainer" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-5 pt-5"></div>
+        </div>
+    </main>
+	 <footer class="text-center py-10 border-t border-slate-200 dark:border-slate-800">
+        <p class="text-xs text-slate-400 mb-4">COPYRIGHT © 2026. CREATED BY HINDI DUBBED MOVIEZ TEAM ❤️</p>
+        <div class="space-x-4 text-xs font-bold text-slate-600 dark:text-slate-400"><a href="feedback.html" class="hover:text-orange-500">FEEDBACK</a><a href="request.html" class="hover:text-orange-500">REQUEST US</a><a href="dmca.html" class="hover:text-orange-500">DMCA</a><a href="about.html" class="hover:text-orange-500">ABOUT US</a></div>
+    </footer>
+
+    <script src="database.js"></script>
+    <script>
+        function toggleDropdown(id, event) {
+            event.stopPropagation();
+            document.querySelectorAll('.glass-dropdown').forEach(m => { if(m.id !== id) m.classList.add('hidden'); });
+            document.getElementById(id).classList.toggle('hidden');
+        }
+        document.addEventListener('click', () => document.querySelectorAll('.glass-dropdown').forEach(m => m.classList.add('hidden')));
+
+        let activeCategory = 'all';
+        let activeGenreFilter = null;
+
+        function getSafeGenres(genre) {
+            if (Array.isArray(genre)) return genre;
+            if (typeof genre === 'string') return genre.split(',').map(s => s.trim());
+            return [];
+        }
+
+        function buildNavbarMenus() {
+            const moviesMenu = document.getElementById('moviesDropdown');
+            moviesMenu.innerHTML = `<div onclick="filterCategory('all')" class="px-3 py-2 text-xs font-semibold text-orange-500 hover:bg-orange-500/10 rounded-lg cursor-pointer transition-all">All Movie Updates</div>`;
+            siteCategories.forEach(cat => {
+                if (cat.slug !== 'anime' && cat.slug !== 'web-series') {
+                    const item = document.createElement('div');
+                    item.className = "px-3 py-2 text-xs font-semibold text-slate-400 hover:text-orange-500 hover:bg-orange-500/5 rounded-lg cursor-pointer transition-all";
+                    item.innerText = cat.name.replace("⚡ ", ""); 
+                    item.onclick = () => filterCategory(cat.slug);
+                    moviesMenu.appendChild(item);
+                }
+            });
+            buildDynamicGenreMenu();
+            
+            const webseriesMenu = document.getElementById('webseriesDropdown');
+            webseriesMenu.innerHTML = `<div onclick="filterCategory('web-series')" class="px-3 py-2 text-xs font-semibold text-orange-500 hover:bg-orange-500/10 rounded-lg cursor-pointer transition-all">All Web Series</div>`;
+            siteGenres['web-series'].forEach(ws => {
+                const item = document.createElement('div');
+                 item.className = "px-3 py-2 text-xs font-semibold text-slate-400 hover:text-orange-500 hover:bg-orange-500/5 rounded-lg cursor-pointer transition-all";
+                item.innerText = ws.replace("Web Series: ", "");
+                item.onclick = () => { filterCategory('web-series'); filterByGenre(ws.replace("Web Series: ", "")); };
+                webseriesMenu.appendChild(item);
+            });
+            const animeMenu = document.getElementById('animeDropdown');
+            animeMenu.innerHTML = `<div onclick="filterCategory('anime')" class="px-3 py-2 text-xs font-semibold text-orange-500 hover:bg-orange-500/10 rounded-lg cursor-pointer transition-all">All Anime Updates</div>`;
+            siteGenres.anime.forEach(a => {
+                const item = document.createElement('div');
+                 item.className = "px-3 py-2 text-xs font-semibold text-slate-400 hover:text-orange-500 hover:bg-orange-500/5 rounded-lg cursor-pointer transition-all";
+                item.innerText = a.replace("Anime: ", "");
+                item.onclick = () => { filterCategory('anime'); filterByGenre(a.replace("Anime: ", "")); };
+                animeMenu.appendChild(item);
+            });
+        }
+
+        // Example for buildDynamicGenreMenu
+function buildDynamicGenreMenu() {
+    const genreMenu = document.getElementById('genreDropdown');
+    genreMenu.innerHTML = '';
+    let currentGenreList = activeCategory === 'anime' ? siteGenres.anime : (activeCategory === 'web-series' ? siteGenres['web-series'] : siteGenres.all);
+    
+    currentGenreList.forEach(g => {
+        const cleanName = g.replace("Anime: ", "").replace("Web Series: ", "");
+        const item = document.createElement('div');
+        item.className = "px-3 py-2 text-xs font-semibold text-slate-400 hover:text-orange-500 hover:bg-orange-500/5 rounded-lg cursor-pointer transition-all";
+        
+        // Use textContent instead of innerText or innerHTML
+        item.textContent = cleanName; 
+        
+        item.onclick = () => filterByGenre(cleanName);
+        genreMenu.appendChild(item);
+    });
+}
+
+        function generateResolutionBadge(tagsArray) {
+    if (!tagsArray) return '';
+    
+    // Check tags in order of priority
+    if (tagsArray.includes('1080p')) 
+        return `<span class="absolute top-2 right-2 bg-orange-600 text-white text-[9px] font-bold uppercase px-1.5 py-0.5 rounded shadow-sm z-10 tracking-wider font-heading">HD</span>`;
+    
+    if (tagsArray.includes('720p')) 
+        return `<span class="absolute top-2 right-2 bg-blue-600 text-white text-[9px] font-bold uppercase px-1.5 py-0.5 rounded shadow-sm z-10 tracking-wider font-heading">720P</span>`;
+    
+    if (tagsArray.includes('480p')) 
+        return `<span class="absolute top-2 right-2 bg-purple-600 text-white text-[9px] font-bold uppercase px-1.5 py-0.5 rounded shadow-sm z-10 tracking-wider font-heading">480P</span>`;
+    
+    if (tagsArray.includes('360p')) 
+        return `<span class="absolute top-2 right-2 bg-slate-600 text-white text-[9px] font-bold uppercase px-1.5 py-0.5 rounded shadow-sm z-10 tracking-wider font-heading">360P</span>`;
+        
+    return '';
+}
+
+      function renderShowcase(list) {
+    const container = document.getElementById('movieContainer');
+    container.innerHTML = ''; 
+
+    if (list.length === 0) { 
+        container.innerHTML = `<div class="col-span-full text-center py-12 text-slate-500 font-medium text-sm">No items found!</div>`; 
+        return; 
+    }
+
+    list.forEach(item => {
+        const card = document.createElement('div');
+        card.className = "movie-card border rounded-xl overflow-hidden cursor-pointer p-2 flex flex-col h-full group transform transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-orange-500 hover:shadow-xl active:scale-[0.98] bg-slate-900";
+        card.onclick = () => window.location.href = `download.html?id=${item.id}`;
+        
+        // Build structural HTML with static strings only
+        card.innerHTML = `
+            <div class="relative aspect-[10/14] overflow-hidden rounded-lg bg-slate-950 shadow-inner group">
+                <img src="" alt="" class="movie-poster w-full h-full object-cover transform transition-transform duration-500 ease-out group-hover:scale-105">
+                <span class="lang-badge absolute top-2 left-2 bg-green-600 text-white text-[9px] font-bold uppercase px-1 rounded shadow-sm z-10 tracking-wide font-heading"></span>
+                <div class="resolution-badge-container"></div>
+                <div class="fast-badge-container"></div>
+                <span class="year-badge absolute bottom-9 right-2 bg-slate-900/90 border border-slate-700/50 text-slate-300 text-[9px] font-bold px-1 rounded z-10 font-heading opacity-80"></span>
+            </div>
+            <div class="pt-3 flex flex-col justify-between flex-1 px-1">
+                <h3 class="movie-title font-bold text-sm leading-snug group-hover:text-orange-500 transition-colors duration-200 line-clamp-2 text-center sm:text-left"></h3>
+                <p class="genre-text text-[10px] text-slate-400 font-semibold mt-1.5 text-center sm:text-left uppercase tracking-wider opacity-90 group-hover:opacity-100 group-hover:text-orange-300"></p>
+            </div>
+        `;
+
+        // SAFELY inject data
+        card.querySelector('.movie-poster').src = item.poster;
+        card.querySelector('.movie-poster').alt = item.title;
+        card.querySelector('.movie-title').textContent = item.title;
+        card.querySelector('.genre-text').textContent = getSafeGenres(item.genre).join(' • ');
+        card.querySelector('.lang-badge').textContent = item.language ? item.language.split('(')[0].trim() : 'Hindi';
+        card.querySelector('.year-badge').textContent = item.year;
+        
+        // Badges are HTML snippets, ensure they are handled safely
+        card.querySelector('.resolution-badge-container').innerHTML = generateResolutionBadge(item.tags);
+        if (item.tags && item.tags.includes('Super Fast')) {
+            card.querySelector('.fast-badge-container').innerHTML = `<div class="absolute bottom-0 left-0 w-full z-20"><div class="relative w-full bg-yellow-400 border-t-2 border-orange-500 text-black text-[11px] font-black uppercase py-1.5 text-center shadow-[0_4px_10px_rgba(0,0,0,0.3)] tracking-widest font-heading">SUPER FAST DOWNLOAD</div></div>`;
+        }
+
+        container.appendChild(card);
+    });
+}
+        function filterCategory(slug) {
+    activeCategory = slug; 
+    activeGenreFilter = null; 
+    document.getElementById('searchBox').value = ''; 
+    const headline = document.getElementById('sectionTitle');
+    const webseriesBtn = document.getElementById('webseriesNavWrapper');
+    const animeBtn = document.getElementById('animeNavWrapper');
+    
+    buildDynamicGenreMenu();
+
+    if(slug === 'all') {
+        headline.innerText = "📂 RECENTLY ADDED HINDI DUBBED MOVIES";
+        webseriesBtn.style.display = 'flex'; 
+        animeBtn.style.display = 'flex';
+        renderShowcase(movieDatabase);
+    } else {
+        // Find the correct display name from siteCategories
+        const catObj = siteCategories.find(c => c.slug === slug);
+        const displayTitle = catObj ? catObj.name.toUpperCase().replace("⚡ ", "") : slug.toUpperCase();
+        
+        headline.innerText = `📂 ${displayTitle}`;
+        
+        // Strict Display Logic:
+        // Only show/hide the special dropdowns if we are currently in those categories
+        webseriesBtn.style.display = (slug === 'web-series') ? 'flex' : 'none';
+        animeBtn.style.display = (slug === 'anime') ? 'flex' : 'none';
+        
+        // STRICT FILTER: Only show items that match this category exactly
+        renderShowcase(movieDatabase.filter(m => m.category === slug));
+    }
+}
+
+        function filterByGenre(genre) {
+    activeGenreFilter = genre;
+    const headline = document.getElementById('sectionTitle');
+    headline.innerText = `📂 ${genre.toUpperCase()}`;
+
+    // 1. Get the list of movies based on the CURRENTLY active category
+    let filteredMovies = [];
+    
+    if (activeCategory === 'all') {
+        filteredMovies = movieDatabase;
+    } else if (activeCategory === 'web-series') {
+        // Only look at movies that are actually categorized as web-series
+        filteredMovies = movieDatabase.filter(m => m.category === 'web-series');
+    } else {
+        // Only look at movies that match the currently selected category
+        filteredMovies = movieDatabase.filter(m => m.category === activeCategory);
+    }
+
+    // 2. Now filter that smaller list by the selected genre
+    const finalSelection = filteredMovies.filter(m => m.genre.includes(genre));
+    
+    renderShowcase(finalSelection);
+}
+
+        function resetToHome() { filterCategory('all'); }
+        function toggleTheme() {
+            const root = document.documentElement;
+            if (root.classList.contains('light-mode')) { root.classList.remove('light-mode'); localStorage.setItem('theme', 'dark'); }
+            else { root.classList.add('light-mode'); localStorage.setItem('theme', 'light'); }
+        }
+
+        buildNavbarMenus();
+        renderShowcase(movieDatabase);
+    </script>
+</body>
+</html>

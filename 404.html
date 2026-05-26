@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Not Found | Hindi Dubbed Moviez</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+	<link rel="icon" type="image/png" href="logo.png">
+    <script>
+        tailwind.config = { darkMode: 'class', theme: { extend: {} } }
+        // Apply theme immediately
+        if (localStorage.getItem('theme') === 'dark') {
+            document.documentElement.classList.add('dark');
+        }
+    </script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 min-h-screen flex flex-col justify-center items-center transition-colors duration-300">
+
+    <div class="max-w-md w-full px-6 text-center">
+        <h1 class="text-9xl font-black text-orange-500 mb-4 tracking-tighter">404</h1>
+        
+        <h2 class="text-3xl font-bold mb-4 dark:text-white">Lights Out!</h2>
+        <p class="text-slate-600 dark:text-slate-300 mb-8">
+            The movie you're looking for might have been moved or doesn't exist in our library.
+        </p>
+        
+        <a href="index.html" class="inline-block bg-orange-600 hover:bg-orange-500 text-white font-bold py-3 px-8 rounded-lg transition-all transform hover:scale-105 shadow-lg">
+            Back to Home
+        </a>
+    </div>
+
+    <footer class="absolute bottom-5 text-center w-full text-xs text-slate-400">
+        <p>COPYRIGHT © 2026. HINDI DUBBED MOVIEZ</p>
+    </footer>
+
+</body>
+</html>

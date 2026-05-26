@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Download Movie | Hindi Dubbed Moviez</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" type="image/png" href="logo.png">
+    <style>
+        /* Glassmorphism Effect */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        /* Border Glow Animation */
+        @keyframes glow {
+            0%, 100% { border-color: rgba(249, 115, 22, 0.3); box-shadow: 0 0 5px rgba(249, 115, 22, 0.1); }
+            50% { border-color: rgba(249, 115, 22, 0.8); box-shadow: 0 0 15px rgba(249, 115, 22, 0.3); }
+        }
+        .hover-glow:hover { animation: glow 1.5s infinite alternate; }
+
+        /* Header Glow Animation */
+        @keyframes header-glow {
+            0%, 100% { border-bottom-color: rgba(249, 115, 22, 0.3); box-shadow: 0 4px 20px rgba(249, 115, 22, 0.1); }
+            50% { border-bottom-color: rgba(249, 115, 22, 0.7); box-shadow: 0 4px 30px rgba(249, 115, 22, 0.2); }
+        }
+        .header-glow { animation: header-glow 3s infinite ease-in-out; }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen font-sans">
+
+    <header class="header-glow border-b border-white/50 bg-white/60 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-5 flex justify-between items-center">
+            <div class="cursor-pointer group" onclick="window.location.href='index.html'">
+                <h1 class="text-3xl font-black tracking-tight text-orange-500 uppercase">
+                    HINDI DUBBED <span class="text-white bg-orange-600 px-2 py-0.5 rounded ml-1 text-2xl shadow-sm">MOVIEZ</span>
+                </h1>
+                <p class="text-[10px] text-green-600 font-bold tracking-widest uppercase mt-1">⚡ Official Dubbed Hub - Fast Server Downloads ⚡</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 py-8">
+        <div class="glass-card rounded-3xl p-6 md:p-8 space-y-8 shadow-xl">
+            
+            <div class="border-b border-white/50 pb-6 text-center">
+                <h2 id="movieMainTitle" class="text-3xl font-black text-slate-800"></h2>
+            </div>
+
+            <div class="flex flex-col md:flex-row gap-8 items-center md:items-start">
+                <img id="moviePoster" src="" alt="Poster" class="w-56 h-80 object-cover rounded-2xl shadow-2xl border-4 border-white">
+                <div class="space-y-4 flex-1">
+                    
+                    <div class="bg-slate-800/5 backdrop-blur-sm p-5 rounded-2xl border border-slate-200 shadow-inner">
+                        <h3 class="text-[10px] font-black text-orange-600 uppercase tracking-widest mb-2">Plot Summary</h3>
+                        <p id="movieDesc" class="text-slate-700 text-sm leading-relaxed font-medium"></p>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2">
+                        <span id="badgeYear" class="bg-white/50 text-slate-600 text-xs px-4 py-1.5 rounded-full font-bold border border-white"></span>
+                        <span id="badgeGenre" class="bg-orange-500/10 text-orange-600 text-xs px-4 py-1.5 rounded-full font-bold border border-orange-500/20"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="details-section" class="bg-white/40 border border-white rounded-2xl overflow-hidden shadow-inner">
+                <div class="px-6 py-3 border-b border-white/50 bg-white/30">
+                    <h3 class="text-xs font-black text-slate-500 uppercase tracking-wider">Movie Specifications</h3>
+                </div>
+                <div id="info-table" class="divide-y divide-white/50 text-sm"></div>
+            </div>
+
+            <div class="space-y-4">
+                <h3 class="text-xs font-black text-center text-slate-400 uppercase tracking-widest">⬇ Select Download Quality ⬇</h3>
+                <div id="download-container" class="grid gap-3"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="text-center py-10 text-xs text-slate-400">
+        COPYRIGHT © 2026. HINDI DUBBED MOVIEZ TEAM ❤️
+    </footer>
+
+    <script src="database.js"></script>
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const movieId = parseInt(urlParams.get('id')) || 1; 
+        const currentMovie = movieDatabase.find(m => m.id === movieId) || movieDatabase[0];
+
+        document.getElementById('movieMainTitle').innerText = `${currentMovie.title} (${currentMovie.year})`;
+        document.getElementById('moviePoster').src = currentMovie.poster;
+        document.getElementById('movieDesc').innerText = currentMovie.description;
+        document.getElementById('badgeYear').innerText = `Year: ${currentMovie.year}`;
+        document.getElementById('badgeGenre').innerText = currentMovie.genre;
+
+        const details = [
+            { label: "Cast", key: "actor" },
+            { label: "Director", key: "director" },
+            { label: "Language", key: "language" },
+            { label: "Size", key: "size" }
+        ];
+        const table = document.getElementById('info-table');
+        details.forEach(item => {
+            if (currentMovie[item.key]) {
+                table.innerHTML += `<div class="grid grid-cols-3 py-3 px-6"><span class="font-bold text-slate-400">${item.label}:</span><span class="col-span-2 text-slate-700 font-medium">${currentMovie[item.key]}</span></div>`;
+            }
+        });
+
+        const container = document.getElementById('download-container');
+        if (currentMovie.links) {
+            currentMovie.links.forEach(link => {
+                const btn = document.createElement('a');
+                btn.href = link.url;
+                btn.target = "_blank";
+                btn.className = "flex justify-between items-center glass-card p-4 rounded-2xl transition-all duration-300 hover-glow group cursor-pointer border";
+                btn.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <span class="bg-white/50 p-2.5 rounded-xl text-orange-500"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg></span>
+                        <span class="font-bold text-slate-700">Download ${link.res}</span>
+                    </div>
+                    <span class="bg-orange-500 text-white text-[10px] font-black px-4 py-2 rounded-full shadow-lg">DOWNLOAD NOW</span>
+                `;
+                container.appendChild(btn);
+            });
+        }
+    </script>
+</body>
+</html>
